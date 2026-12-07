@@ -1,0 +1,6 @@
+*.log
+*.img
+*.zip
+*.img.gz
+out/
+tmp/

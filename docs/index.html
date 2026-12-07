@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Axion Recovery — begonia | Recovery &amp; OTA for Redmi Note 8 Pro on Axion</title>
+<meta name="description" content="A recovery built for Axion on the Redmi Note 8 Pro (begonia): apply official OTA packages offline, verify every download, and get out of a bootloop safely. Built in cooperation with the Axion maintainer.">
+<meta name="theme-color" content="#0e1211">
+<meta property="og:title" content="Axion Recovery — begonia">
+<meta property="og:description" content="Recovery &amp; OTA page for Axion on Redmi Note 8 Pro (begonia). Apply official OTA packages, verify downloads, recover from bootloops.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/logo.png">
+<link rel="icon" href="assets/logo.png" type="image/png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="top">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">
+      <img src="assets/logo.png" alt="" width="36" height="36">
+      <span>Axion <b>Recovery</b></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <nav class="nav-links" id="navLinks" aria-label="Main">
+      <a href="#overview">Overview</a>
+      <a href="#install">Install</a>
+      <a href="#update">Update</a>
+      <a href="#downloads">Downloads</a>
+      <a href="#rescue">Rescue</a>
+      <a href="#faq">FAQ</a>
+      <a class="gh" href="https://github.com/SIM2090/axion-begonia-recovery" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero wrap">
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="dot"></span> Early access · built with the Axion maintainer</p>
+    <h1>Recovery that lets your Axion phone <span>update itself</span>.</h1>
+    <p class="lead">
+      A recovery image made for <strong>Axion on the Redmi Note 8 Pro (begonia)</strong>.
+      It applies the maintainer's official OTA packages offline, checks what you flash,
+      and gives you a clean way back when something goes wrong.
+    </p>
+    <div class="cta-row">
+      <a class="btn primary" href="https://github.com/SIM2090/axion-begonia-recovery/releases/latest" rel="noopener">View releases</a>
+      <a class="btn ghost" href="#overview">How it works</a>
+    </div>
+    <dl class="facts">
+      <div><dt>Device</dt><dd>begonia</dd></div>
+      <div><dt>ROM</dt><dd>Axion 2.9 · Android 16</dd></div>
+      <div><dt>OTA</dt><dd>Official packages, applied offline</dd></div>
+      <div><dt>License</dt><dd>MIT</dd></div>
+    </dl>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="glow"></div>
+    <img src="assets/logo.png" alt="">
+  </div>
+</section>
+
+<div class="statusbar">
+  <div class="wrap statusbar-inner">
+    <p><strong>Status:</strong> first recovery build is in progress. Downloads appear in Releases once the maintainer's sources and OTA format are in place.</p>
+    <a href="https://github.com/SIM2090/axion-begonia-recovery/issues" rel="noopener">Follow progress →</a>
+  </div>
+</div>
+
+<section id="overview" class="wrap section">
+  <h2><span>01</span> What it does</h2>
+  <p class="section-lead">The stock update path stops working the moment the phone won't boot. This recovery keeps the update path alive — and makes it verifiable.</p>
+  <div class="cards">
+    <article class="card">
+      <div class="ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+      </div>
+      <h3>Apply official OTA packages</h3>
+      <p>Flash the maintainer's OTA ZIP straight from internal storage, USB-OTG or ADB sideload — no working system required.</p>
+    </article>
+    <article class="card">
+      <div class="ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+      </div>
+      <h3>Verified, not guessed</h3>
+      <p>Every build and OTA mirror is published with a SHA-256 checksum. If the hash doesn't match, you never flash it.</p>
+    </article>
+    <article class="card">
+      <div class="ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 1 5 5L9 22H2v-7L14.7 6.3Z"/><path d="m13 8 3 3"/></svg>
+      </div>
+      <h3>Rescue without a PC first</h3>
+      <p>Remove broken system-level files, reset the state caused by bad mods, and reboot into a clean system — data intact.</p>
+    </article>
+  </div>
+
+  <div class="why">
+    <h3>Why a separate recovery?</h3>
+    <p>
+      Axion for begonia is an A-only, recovery-flashable ROM. Its official updates are meant to be
+      applied in recovery, but the stock one is tied to one exact build and offers no verification path.
+      This project builds an AOSP-based recovery from the same device tree and kernel as the ROM, so the
+      OTA signatures and the recovery match by construction — and adds checksums, sideload, OTG and a
+      documented rescue procedure on top.
+    </p>
+    <p class="note">
+      It is <strong>not</strong> a replacement for the maintainer's updates. Axion still ships the packages;
+      this page mirrors them, verifies them and explains how to apply them when the phone can't update itself the normal way.
+    </p>
+  </div>
+</section>
+
+<section id="install" class="wrap section">
+  <h2><span>02</span> Install the recovery</h2>
+  <p class="section-lead">One-time setup. Requires an unlocked bootloader. Your data is not touched by flashing a recovery — only a Factory reset wipes it.</p>
+
+  <div class="callout warn">
+    <strong>Before you start:</strong> back up anything important, and read every step once. Flashing the wrong
+    partition is the only way this can go badly.
+  </div>
+
+  <ol class="steps">
+    <li>
+      <h3>Download the recovery image</h3>
+      <p>Grab <code>axion-recovery-begonia.img</code> and <code>SHA256SUMS</code> from
+      <a href="https://github.com/SIM2090/axion-begonia-recovery/releases/latest" rel="noopener">Releases</a>.
+      Verify the hash first (see <a href="#update">Update</a> for the command).</p>
+    </li>
+    <li>
+      <h3>Boot to the bootloader</h3>
+      <p>Connect the phone, then:</p>
+      <div class="code"><pre><code>adb reboot bootloader</code></pre><button class="copy" data-copy>Copy</button></div>
+    </li>
+    <li>
+      <h3>Flash the recovery partition</h3>
+      <div class="code"><pre><code>fastboot flash recovery axion-recovery-begonia.img</code></pre><button class="copy" data-copy>Copy</button></div>
+      <p class="muted">Fastboot prints <code>OKAY</code> twice on success. If it fails, stop — do not continue.</p>
+    </li>
+    <li>
+      <h3>Boot straight into recovery</h3>
+      <div class="code"><pre><code>fastboot reboot recovery</code></pre><button class="copy" data-copy>Copy</button></div>
+      <p class="muted">Use this instead of rebooting to system: on some builds a normal boot can overwrite a freshly flashed recovery.</p>
+    </li>
+  </ol>
+</section>
+
+<section id="update" class="wrap section">
+  <h2><span>03</span> Update the ROM from recovery</h2>
+  <p class="section-lead">The same path works for a routine update, a rollback, or a rescue re-flash. No wipe unless you choose it.</p>
+
+  <ol class="steps">
+    <li>
+      <h3>Get the OTA package</h3>
+      <p>Take the latest package from the maintainer's release channel. Mirrors and checksums are listed in
+      <a href="#downloads">Downloads</a>. Packages from anywhere else are not supported.</p>
+    </li>
+    <li>
+      <h3>Verify the download</h3>
+      <div class="code"><pre><code>certutil -hashfile axion-ota-begonia.zip SHA256</code></pre><button class="copy" data-copy>Copy</button></div>
+      <p class="muted">On Linux or macOS use <code>sha256sum axion-ota-begonia.zip</code>. Compare with the published value — character by character. A mismatch means a corrupted or tampered file: delete it.</p>
+    </li>
+    <li>
+      <h3>Copy it to the phone</h3>
+      <p>Put the ZIP on internal storage (or a USB-OTG drive). Keep the filename as published.</p>
+    </li>
+    <li>
+      <h3>Boot recovery and apply</h3>
+      <p>In recovery choose <em>Apply update → Choose from storage</em> (or <em>Apply from ADB</em> to sideload from the PC),
+      select the ZIP, and wait for it to finish. Do not unplug or reboot while it writes.</p>
+    </li>
+    <li>
+      <h3>Reboot</h3>
+      <p>First boot after an update takes longer than usual. If you use system-level mods — like the
+      <a href="https://github.com/SIM2090/axion-begonia-fixes" rel="noopener">ShareItFix</a> privileged-app fix —
+      re-apply them afterwards, because an update replaces <code>/system</code>.</p>
+    </li>
+  </ol>
+
+  <div class="callout">
+    <strong>OTA vs. full package:</strong> incremental OTAs only apply to the exact build they were made for.
+    If your phone is on an older or modified build, use the full package instead of forcing an incremental one.
+  </div>
+</section>
+
+<section id="downloads" class="wrap section">
+  <h2><span>04</span> Downloads</h2>
+  <p class="section-lead">Everything is served from GitHub Releases. Each release carries its own <code>SHA256SUMS</code>.</p>
+
+  <div class="dl-grid">
+    <article class="dl-card">
+      <div class="dl-head"><h3>Recovery image</h3><span class="badge soon">Awaiting first build</span></div>
+      <p class="mono">axion-recovery-begonia.img</p>
+      <p>Flashable recovery for begonia on Axion 2.9.</p>
+      <span class="btn disabled" aria-disabled="true">Not published yet</span>
+    </article>
+    <article class="dl-card">
+      <div class="dl-head"><h3>Latest Axion OTA</h3><span class="badge">Official</span></div>
+      <p class="mono">axion-ota-begonia-*.zip</p>
+      <p>Latest official package, mirrored with SHA-256.</p>
+      <span class="btn disabled" aria-disabled="true">Mirror pending</span>
+    </article>
+    <article class="dl-card">
+      <div class="dl-head"><h3>Checksums</h3><span class="badge">Always</span></div>
+      <p class="mono">SHA256SUMS</p>
+      <p>Hash list for every artifact in the same release.</p>
+      <a class="btn ghost" href="https://github.com/SIM2090/axion-begonia-recovery/releases/latest" rel="noopener">Open Releases</a>
+    </article>
+  </div>
+
+  <p class="fineprint">
+    GitHub caps a single release asset at 2&nbsp;GB. If an OTA package is larger, the release links to the
+    maintainer's own host and this page lists the matching SHA-256. Only trust values published here or by the maintainer.
+  </p>
+</section>
+
+<section id="rescue" class="wrap section">
+  <h2><span>05</span> Rescue</h2>
+  <p class="section-lead">The recovery is also the tool of last resort. None of these steps wipe your data.</p>
+
+  <div class="rescue-grid">
+    <article>
+      <h3>Phone won't boot after a system mod</h3>
+      <p>Boot recovery → mount <code>/system</code> read-write → delete the files the mod added → reboot.
+      For the SHAREit privileged-app fix these are:</p>
+      <div class="code"><pre><code>/system/priv-app/SHAREit
+/system/etc/permissions/privapp-permissions-shareit.xml</code></pre><button class="copy" data-copy>Copy</button></div>
+    </article>
+    <article>
+      <h3>Screen stuck rotated / wrong density</h3>
+      <p>This is an Axion PC Mode bug, not a boot failure. The full report and the one-line teardown are in the
+      <a href="https://github.com/SIM2090/axion-begonia-fixes/blob/main/docs/ROM-ISSUE.md" rel="noopener">ROM issue report</a>.</p>
+    </article>
+    <article>
+      <h3>Recovery itself misbehaves</h3>
+      <p>Re-flash the recovery image with fastboot, or restore the stock one from the Axion package. Keep a known-good
+      copy of both on hand before you mod anything.</p>
+    </article>
+    <article>
+      <h3>Back to a clean system</h3>
+      <p>Apply the full OTA package in recovery without wiping first. If you need a clean slate, use Factory reset
+      <em>inside recovery</em> — that is the only step here that erases data.</p>
+    </article>
+  </div>
+</section>
+
+<section id="faq" class="wrap section">
+  <h2><span>06</span> FAQ</h2>
+  <div class="faq">
+    <details>
+      <summary>Is this an official Axion release?</summary>
+      <p>It is built in cooperation with the Axion maintainer (Sai Krishna) from the same device tree and kernel as the ROM.
+      Builds published here are the ones that match the mirrored packages. For anything else, trust the maintainer's announcements first.</p>
+    </details>
+    <details>
+      <summary>Will flashing the recovery erase my data?</summary>
+      <p>No. Flashing a recovery partition does not touch <code>/data</code>. Only Factory reset wipes your data.</p>
+    </details>
+    <details>
+      <summary>Can the in-ROM Updater still work?</summary>
+      <p>Yes. The Updater downloads the official package and applies it in recovery. This recovery is compatible with that flow —
+      and when the Updater can't reach a bootable system, you can apply the same package manually here.</p>
+    </details>
+    <details>
+      <summary>Why not TWRP?</summary>
+      <p>Because the ROM, its OTA signatures and the recovery should come from the same source. An AOSP-based recovery built from the
+      Axion tree stays compatible with the OTA packages; TWRP-style builds lag behind Android 16 and can break OTA verification.</p>
+    </details>
+    <details>
+      <summary>Does updating remove the SHAREit fix?</summary>
+      <p>Yes — an OTA replaces <code>/system</code>, so the privileged copy of SHAREit and the priv-app allowlist are gone.
+      Re-run <a href="https://github.com/SIM2090/axion-begonia-fixes" rel="noopener">ShareItFix</a> after every update.</p>
+    </details>
+    <details>
+      <summary>Where do the OTA packages come from?</summary>
+      <p>From the Axion maintainer. This page mirrors them, records their SHA-256 and explains how to apply them from recovery.
+      If a package is larger than GitHub's 2&nbsp;GB release limit, we link to his host and publish the matching checksum.</p>
+    </details>
+    <details>
+      <summary>Can I help?</summary>
+      <p>Yes. The collaboration checklist — sources, OTA format, mirror rules — is in
+      <a href="https://github.com/SIM2090/axion-begonia-recovery/blob/main/docs/COLLAB.md" rel="noopener">docs/COLLAB.md</a>.
+      Bug reports and test results are welcome in Issues.</p>
+    </details>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="foot-brand">
+      <img src="assets/logo.png" alt="" width="28" height="28">
+      <p>Axion Recovery · begonia<br><span>Built with the Axion maintainer.</span></p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="https://github.com/SIM2090/axion-begonia-recovery" rel="noopener">Recovery repo</a>
+      <a href="https://github.com/SIM2090/axion-begonia-fixes" rel="noopener">ShareItFix &amp; ROM issue</a>
+      <a href="https://github.com/SIM2090/axion-begonia-recovery/issues" rel="noopener">Issues</a>
+    </nav>
+    <p class="legal">MIT licensed. Not affiliated with Xiaomi. Axion ROM © its maintainer.<br>© <span id="year">2026</span> SIM2090</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
