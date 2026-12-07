@@ -219,10 +219,11 @@ h2 span { font: 600 13px/1 var(--mono); color: var(--accent); letter-spacing: 2p
 .feat-list.muted-items li::before { background: var(--line-2); }
 
 /* ---------- steps ---------- */
-.steps { list-style: none; margin: 0; padding: 0; counter-reset: step; display: grid; gap: 14px; }
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: step; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 .steps li {
   counter-increment: step; position: relative; padding: 22px 24px 22px 76px;
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  min-width: 0;
 }
 .steps li::before {
   content: counter(step, decimal-leading-zero);
@@ -323,7 +324,7 @@ details p { margin: 0 0 18px; color: var(--muted); font-size: 14.5px; }
   .hero { grid-template-columns: 1fr; padding-top: 48px; }
   .hero-art { order: -1; }
   .hero-art img { width: min(240px, 60%); }
-  .facts { grid-template-columns: repeat(2, auto); gap: 18px 30px; }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 30px; }
   .cards, .dl-grid { grid-template-columns: 1fr; }
   .rescue-grid { grid-template-columns: 1fr; }
   .parity { grid-template-columns: 1fr; }
