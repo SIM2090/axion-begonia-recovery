@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; width: 1080px; height: 2340px; overflow: hidden; background: #070a09; }
+  body { font-family: "Segoe UI", system-ui, sans-serif; display: grid; place-items: center; position: relative; }
+  .glow {
+    position: absolute; width: 1400px; height: 1400px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(66,255,122,.16), transparent 62%);
+  }
+  .wrap { position: relative; display: flex; flex-direction: column; align-items: center; gap: 54px; }
+  .logo {
+    width: 560px; height: 560px; border-radius: 104px;
+    box-shadow: 0 0 140px rgba(66,255,122,.22), 0 40px 100px rgba(0,0,0,.65);
+  }
+  .cap {
+    font-size: 46px; font-weight: 600; color: #b9e9cb;
+    letter-spacing: .62em; text-indent: .62em;
+  }
+  .line {
+    width: 190px; height: 4px; border-radius: 3px;
+    background: linear-gradient(90deg, transparent, #42ff7a, transparent);
+  }
+  .foot {
+    position: absolute; bottom: 130px; left: 0; right: 0; text-align: center;
+    color: #46564e; font-size: 28px; letter-spacing: .28em; text-indent: .28em;
+  }
+</style>
+</head>
+<body>
+  <div class="glow"></div>
+  <div class="wrap">
+    <img class="logo" src="../docs/assets/avatar.jpg" alt="">
+    <div class="line"></div>
+    <div class="cap">RECOVERY</div>
+  </div>
+  <div class="foot">BEGONIA &nbsp;·&nbsp; V1.0</div>
+</body>
+</html>

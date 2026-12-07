@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Axion Recovery — begonia | Recovery &amp; OTA for Redmi Note 8 Pro on Axion</title>
-<meta name="description" content="A recovery built for Axion on the Redmi Note 8 Pro (begonia): apply official OTA packages offline, verify every download, and get out of a bootloop safely. Built in cooperation with the Axion maintainer.">
-<meta name="theme-color" content="#0e1211">
-<meta property="og:title" content="Axion Recovery — begonia">
+<title>SIM Recovery — Axion on begonia | Recovery &amp; OTA for Redmi Note 8 Pro</title>
+<meta name="description" content="SIM Recovery: a recovery built for Axion on the Redmi Note 8 Pro (begonia). Applies official OTA packages offline, verifies every download, and gets you out of a bootloop safely.">
+<meta name="theme-color" content="#070a09">
+<meta property="og:title" content="SIM Recovery — Axion on begonia">
 <meta property="og:description" content="Recovery &amp; OTA page for Axion on Redmi Note 8 Pro (begonia). Apply official OTA packages, verify downloads, recover from bootloops.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="assets/logo.png">
-<link rel="icon" href="assets/logo.png" type="image/png">
+<meta property="og:image" content="assets/avatar.jpg">
+<link rel="icon" href="assets/avatar.jpg" type="image/jpeg">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -20,12 +20,14 @@
 <header class="nav" id="top">
   <div class="wrap nav-inner">
     <a class="brand" href="#top">
-      <img src="assets/logo.png" alt="" width="36" height="36">
-      <span>Axion <b>Recovery</b></span>
+      <img src="assets/avatar.jpg" alt="" width="36" height="36">
+      <span>SIM <b>Recovery</b></span>
     </a>
     <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
     <nav class="nav-links" id="navLinks" aria-label="Main">
       <a href="#overview">Overview</a>
+      <a href="#boot">Boot</a>
+      <a href="#features">Features</a>
       <a href="#install">Install</a>
       <a href="#update">Update</a>
       <a href="#downloads">Downloads</a>
@@ -43,13 +45,13 @@
     <p class="eyebrow"><span class="dot"></span> Early access · built with the Axion maintainer</p>
     <h1>Recovery that lets your Axion phone <span>update itself</span>.</h1>
     <p class="lead">
-      A recovery image made for <strong>Axion on the Redmi Note 8 Pro (begonia)</strong>.
+      <strong>SIM Recovery</strong> is a recovery image made for <strong>Axion on the Redmi Note 8 Pro (begonia)</strong>.
       It applies the maintainer's official OTA packages offline, checks what you flash,
       and gives you a clean way back when something goes wrong.
     </p>
     <div class="cta-row">
       <a class="btn primary" href="https://github.com/SIM2090/axion-begonia-recovery/releases/latest" rel="noopener">View releases</a>
-      <a class="btn ghost" href="#overview">How it works</a>
+      <a class="btn ghost" href="#boot">See the boot flow</a>
     </div>
     <dl class="facts">
       <div><dt>Device</dt><dd>begonia</dd></div>
@@ -60,13 +62,13 @@
   </div>
   <div class="hero-art" aria-hidden="true">
     <div class="glow"></div>
-    <img src="assets/logo.png" alt="">
+    <img src="assets/avatar.jpg" alt="">
   </div>
 </section>
 
 <div class="statusbar">
   <div class="wrap statusbar-inner">
-    <p><strong>Status:</strong> first recovery build is in progress. Downloads appear in Releases once the maintainer's sources and OTA format are in place.</p>
+    <p><strong>Status:</strong> the first SIM Recovery build is in progress. Downloads appear in Releases once the maintainer's sources and OTA format are in place.</p>
     <a href="https://github.com/SIM2090/axion-begonia-recovery/issues" rel="noopener">Follow progress →</a>
   </div>
 </div>
@@ -103,9 +105,9 @@
     <p>
       Axion for begonia is an A-only, recovery-flashable ROM. Its official updates are meant to be
       applied in recovery, but the stock one is tied to one exact build and offers no verification path.
-      This project builds an AOSP-based recovery from the same device tree and kernel as the ROM, so the
-      OTA signatures and the recovery match by construction — and adds checksums, sideload, OTG and a
-      documented rescue procedure on top.
+      SIM Recovery is built from the same device tree and kernel as the ROM, so the OTA signatures and
+      the recovery match by construction — and adds checksums, sideload, OTG and a documented rescue
+      procedure on top.
     </p>
     <p class="note">
       It is <strong>not</strong> a replacement for the maintainer's updates. Axion still ships the packages;
@@ -114,8 +116,93 @@
   </div>
 </section>
 
+<section id="boot" class="wrap section">
+  <h2><span>02</span> Boot experience</h2>
+  <p class="section-lead">Power on, see the house mark, then the ROM's own identity — and land in a recovery that speaks the same language as the OTA.</p>
+
+  <div class="boot-flow">
+    <div class="boot-step">
+      <div class="screen splash-screen">
+        <img src="assets/splash-sim.png" alt="SIM Recovery splash screen">
+      </div>
+      <p class="boot-label"><span>1</span> Power on</p>
+      <p class="boot-note">SIM splash, drawn from the recovery ramdisk</p>
+    </div>
+    <div class="boot-arrow" aria-hidden="true">→</div>
+    <div class="boot-step">
+      <div class="screen axion-screen">
+        <div class="axion-mark">AXION</div>
+        <p class="axion-sub">boot animation</p>
+      </div>
+      <p class="boot-label"><span>2</span> ROM identity</p>
+      <p class="boot-note">The maintainer's Axion animation</p>
+    </div>
+    <div class="boot-arrow" aria-hidden="true">→</div>
+    <div class="boot-step">
+      <div class="screen mock">
+        <div class="mock-bar"><span>SIM Recovery</span><span>v1.0</span></div>
+        <ul>
+          <li class="active">Install update</li>
+          <li>Backup</li>
+          <li>Wipe</li>
+          <li>Mount</li>
+          <li>Advanced</li>
+          <li>Reboot</li>
+        </ul>
+        <div class="mock-foot">Apply update from storage</div>
+      </div>
+      <p class="boot-label"><span>3</span> Recovery home</p>
+      <p class="boot-note">Same OTA toolset, one tap away</p>
+    </div>
+  </div>
+
+  <p class="fineprint">
+    The SIM splash ships in the recovery theme. The Axion animation is the maintainer's asset and stays
+    his — we only chain it after the splash so the hand-off feels native. Theme assets live in
+    <a href="https://github.com/SIM2090/axion-begonia-recovery/tree/main/branding" rel="noopener">branding/</a>.
+  </p>
+</section>
+
+<section id="features" class="wrap section">
+  <h2><span>03</span> Features</h2>
+  <p class="section-lead">Parity target: TWRP's everyday toolset, minus anything that would break OTA signature verification. Group A is what the first public build must do; group B follows.</p>
+
+  <div class="parity">
+    <div class="feat-card">
+      <div class="feat-head"><h3>First release · v1.0</h3><span class="badge">goal</span></div>
+      <ul class="feat-list">
+        <li>Apply official Axion OTA packages</li>
+        <li>ADB sideload, internal storage and USB-OTG</li>
+        <li>Install ZIP packages and flash images</li>
+        <li>Signature verification + published SHA-256</li>
+        <li>Mount <code>/system</code>, <code>/vendor</code>, <code>/data</code></li>
+        <li>Wipe data / factory reset (opt-in)</li>
+        <li>Terminal and log export</li>
+        <li>Reboot to system, bootloader or recovery</li>
+      </ul>
+    </div>
+    <div class="feat-card">
+      <div class="feat-head"><h3>TWRP-class extras</h3><span class="badge soon">after v1.0</span></div>
+      <ul class="feat-list muted-items">
+        <li>Nandroid backup and restore</li>
+        <li>MTP file transfer to a PC</li>
+        <li>File manager</li>
+        <li>Compressed backups</li>
+        <li>Theme support (SIM splash + themes)</li>
+        <li>FBE decryption — depends on kernel support</li>
+        <li>Flash queue / batch install</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="fineprint">
+    Nothing in this list is marked as shipped until it runs on a physical begonia. Group A is the
+    release gate described in <a href="https://github.com/SIM2090/axion-begonia-recovery/blob/main/docs/BUILD.md" rel="noopener">docs/BUILD.md</a>.
+  </p>
+</section>
+
 <section id="install" class="wrap section">
-  <h2><span>02</span> Install the recovery</h2>
+  <h2><span>04</span> Install the recovery</h2>
   <p class="section-lead">One-time setup. Requires an unlocked bootloader. Your data is not touched by flashing a recovery — only a Factory reset wipes it.</p>
 
   <div class="callout warn">
@@ -126,7 +213,7 @@
   <ol class="steps">
     <li>
       <h3>Download the recovery image</h3>
-      <p>Grab <code>axion-recovery-begonia.img</code> and <code>SHA256SUMS</code> from
+      <p>Grab <code>sim-recovery-begonia.img</code> and <code>SHA256SUMS</code> from
       <a href="https://github.com/SIM2090/axion-begonia-recovery/releases/latest" rel="noopener">Releases</a>.
       Verify the hash first (see <a href="#update">Update</a> for the command).</p>
     </li>
@@ -137,7 +224,7 @@
     </li>
     <li>
       <h3>Flash the recovery partition</h3>
-      <div class="code"><pre><code>fastboot flash recovery axion-recovery-begonia.img</code></pre><button class="copy" data-copy>Copy</button></div>
+      <div class="code"><pre><code>fastboot flash recovery sim-recovery-begonia.img</code></pre><button class="copy" data-copy>Copy</button></div>
       <p class="muted">Fastboot prints <code>OKAY</code> twice on success. If it fails, stop — do not continue.</p>
     </li>
     <li>
@@ -149,7 +236,7 @@
 </section>
 
 <section id="update" class="wrap section">
-  <h2><span>03</span> Update the ROM from recovery</h2>
+  <h2><span>05</span> Update the ROM from recovery</h2>
   <p class="section-lead">The same path works for a routine update, a rollback, or a rescue re-flash. No wipe unless you choose it.</p>
 
   <ol class="steps">
@@ -169,7 +256,7 @@
     </li>
     <li>
       <h3>Boot recovery and apply</h3>
-      <p>In recovery choose <em>Apply update → Choose from storage</em> (or <em>Apply from ADB</em> to sideload from the PC),
+      <p>In recovery choose <em>Install update → Choose from storage</em> (or <em>Apply from ADB</em> to sideload from the PC),
       select the ZIP, and wait for it to finish. Do not unplug or reboot while it writes.</p>
     </li>
     <li>
@@ -187,13 +274,13 @@
 </section>
 
 <section id="downloads" class="wrap section">
-  <h2><span>04</span> Downloads</h2>
+  <h2><span>06</span> Downloads</h2>
   <p class="section-lead">Everything is served from GitHub Releases. Each release carries its own <code>SHA256SUMS</code>.</p>
 
   <div class="dl-grid">
     <article class="dl-card">
       <div class="dl-head"><h3>Recovery image</h3><span class="badge soon">Awaiting first build</span></div>
-      <p class="mono">axion-recovery-begonia.img</p>
+      <p class="mono">sim-recovery-begonia.img</p>
       <p>Flashable recovery for begonia on Axion 2.9.</p>
       <span class="btn disabled" aria-disabled="true">Not published yet</span>
     </article>
@@ -218,7 +305,7 @@
 </section>
 
 <section id="rescue" class="wrap section">
-  <h2><span>05</span> Rescue</h2>
+  <h2><span>07</span> Rescue</h2>
   <p class="section-lead">The recovery is also the tool of last resort. None of these steps wipe your data.</p>
 
   <div class="rescue-grid">
@@ -248,8 +335,13 @@
 </section>
 
 <section id="faq" class="wrap section">
-  <h2><span>06</span> FAQ</h2>
+  <h2><span>08</span> FAQ</h2>
   <div class="faq">
+    <details>
+      <summary>What does "SIM" mean?</summary>
+      <p>SIM is the name of this recovery project, not the phone's SIM card. The page, the splash and the
+      release names carry it; the underlying ROM, sources and OTA packages are the Axion maintainer's.</p>
+    </details>
     <details>
       <summary>Is this an official Axion release?</summary>
       <p>It is built in cooperation with the Axion maintainer (Sai Krishna) from the same device tree and kernel as the ROM.
@@ -265,7 +357,13 @@
       and when the Updater can't reach a bootable system, you can apply the same package manually here.</p>
     </details>
     <details>
-      <summary>Why not TWRP?</summary>
+      <summary>Does it have TWRP's tools?</summary>
+      <p>That is the target: OTA apply, sideload, storage/OTG, mount, wipe, terminal and logs in the first release;
+      nandroid, MTP and file manager afterwards. See <a href="#features">Features</a> for the exact split — and no,
+      nothing is claimed before it runs on a real device.</p>
+    </details>
+    <details>
+      <summary>Why not TWRP itself?</summary>
       <p>Because the ROM, its OTA signatures and the recovery should come from the same source. An AOSP-based recovery built from the
       Axion tree stays compatible with the OTA packages; TWRP-style builds lag behind Android 16 and can break OTA verification.</p>
     </details>
@@ -293,8 +391,8 @@
 <footer class="footer">
   <div class="wrap footer-inner">
     <div class="foot-brand">
-      <img src="assets/logo.png" alt="" width="28" height="28">
-      <p>Axion Recovery · begonia<br><span>Built with the Axion maintainer.</span></p>
+      <img src="assets/avatar.jpg" alt="" width="28" height="28">
+      <p>SIM Recovery · begonia<br><span>Built with the Axion maintainer.</span></p>
     </div>
     <nav aria-label="Footer">
       <a href="https://github.com/SIM2090/axion-begonia-recovery" rel="noopener">Recovery repo</a>

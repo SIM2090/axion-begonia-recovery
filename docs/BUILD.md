@@ -43,24 +43,42 @@ which makes a from-scratch full sync unreliable. Two workable options:
 
 Never distribute an unsigned image.
 
+## Boot branding
+
+The boot chain is part of the deliverable, not an afterthought:
+
+1. **SIM splash** — rendered from `branding/splash.html` to
+   `docs/assets/splash-sim.png` (1080×2340, avatar logo + "RECOVERY" caption).
+   The recovery theme shows it first, straight from the ramdisk.
+2. **Axion animation** — the ROM's own boot animation, chained after the
+   splash. It stays the maintainer's asset; embedding it in the recovery theme
+   needs his explicit OK (tracked in `COLLAB.md`).
+3. **Recovery home** — the SIM Recovery menu (install/update, backup, wipe,
+   mount, advanced, reboot), using the same logo and accent colours as the page.
+
+Theme files land in `branding/` once the recovery flavour is fixed (AOSP
+recovery uses a plain splash bitmap; a TWRP-style theme additionally needs
+`ui.xml` and the splash image at the panel resolution).
+
 ## Release checklist
 
 1. Image built from the pinned manifest revision; revision recorded.
-2. Booted on a physical begonia: recovery UI opens, ADB sideload works,
-   internal-storage and OTG apply work.
-3. Applied a full OTA package in recovery; first boot succeeds; build
+2. Booted on a physical begonia: SIM splash → Axion animation → recovery UI,
+   no flicker or stretched frame.
+3. Recovery UI opens; ADB sideload works; internal-storage and OTG apply work.
+4. Applied a full OTA package in recovery; first boot succeeds; build
    fingerprint matches the package.
-4. Applied an incremental package where applicable.
-5. `sha256sum` recorded for every artifact; `SHA256SUMS` committed/attached.
-6. Site download cards enabled with the release link and checksums.
-7. If test-signed: badge and warning visible on the page.
-8. Rollback path tested (previous package still applies).
+5. Applied an incremental package where applicable.
+6. `sha256sum` recorded for every artifact; `SHA256SUMS` committed/attached.
+7. Site download cards enabled with the release link and checksums.
+8. If test-signed: badge and warning visible on the page.
+9. Rollback path tested (previous package still applies).
 
 ## Artifacts per release
 
 | File | Notes |
 |---|---|
-| `axion-recovery-begonia-<build>.img` | Recovery image, flash to `recovery` |
+| `sim-recovery-begonia-<build>.img` | Recovery image, flash to `recovery` |
 | `SHA256SUMS` | Hashes for the image (and mirrored OTA, if any) |
 | `BUILD-NOTES.md` | Manifest revision, signing key fingerprint, test results |
 

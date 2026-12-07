@@ -1,8 +1,8 @@
 <div align="center">
-  <img src="docs/assets/logo.png" width="120" alt="Axion Recovery logo">
-  <h1>Axion Recovery — begonia</h1>
+  <img src="docs/assets/avatar.jpg" width="120" alt="SIM Recovery logo">
+  <h1>SIM Recovery — begonia</h1>
   <p><strong>Recovery &amp; OTA page for Axion on the Redmi Note 8 Pro (<code>begonia</code>).</strong><br>
-  Built in cooperation with the Axion maintainer, Sai Krishna.</p>
+  Branded SIM. Built in cooperation with the Axion maintainer, Sai Krishna.</p>
   <p><a href="https://sim2090.github.io/axion-begonia-recovery/"><strong>▶ Live site: sim2090.github.io/axion-begonia-recovery</strong></a></p>
 </div>
 
@@ -10,9 +10,10 @@
 
 ## What this project is
 
-A recovery image built for **Axion 2.9 (Android 16, begonia)** whose job is to keep
+A recovery image — **SIM Recovery** — built for **Axion 2.9 (Android 16, begonia)** whose job is to keep
 the update path alive when the phone can't update or boot by itself:
 
+- boots with the SIM splash, then the maintainer's Axion animation, then the recovery home,
 - applies the maintainer's **official OTA packages offline** (internal storage,
   USB-OTG or ADB sideload),
 - keeps the recovery, the ROM and the OTA signatures from the **same device tree
@@ -36,7 +37,8 @@ workflow file.
 | Path | Contents |
 |---|---|
 | `docs/` | The public page (static HTML/CSS/JS) served by GitHub Pages |
-| `docs/COLLAB.md` | Cooperation checklist with the Axion maintainer (sources, OTA format, hosting, signing) |
+| `branding/` | Splash source (`splash.html` → `docs/assets/splash-sim.png`) and future theme assets |
+| `docs/COLLAB.md` | Cooperation checklist with the Axion maintainer (sources, OTA format, hosting, signing, branding) |
 | `docs/BUILD.md` | How the recovery will be produced, signed and verified |
 | `LICENSE` | MIT |
 
@@ -44,6 +46,7 @@ workflow file.
 
 - [x] Public project page and repository
 - [x] Cooperation checklist with the maintainer
+- [x] SIM branding: avatar logo, splash and boot flow
 - [ ] Receive device tree / kernel / OTA format
 - [ ] Produce and test the first recovery image
 - [ ] Publish first release with `SHA256SUMS`

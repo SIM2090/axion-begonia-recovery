@@ -64,9 +64,19 @@ applies exactly the packages your Updater ships.
 - [ ] Attribution you prefer (name/alias, link to your profile).
 - [ ] May the page link to your downloads and be linked back from your
       channels?
-- [ ] Permission to use the Axion name/logo alongside "community recovery".
+- [ ] Permission to link the project as "SIM Recovery" alongside the Axion name.
 
-## 7. Testing
+## 7. Branding and boot
+
+- [ ] Brand name: the recovery is called **SIM Recovery** (name "SIM", avatar
+      logo). OK to reference "for Axion" on the page and in the recovery?
+- [ ] Boot chain: SIM splash → **Axion boot animation** → recovery home.
+      May we embed the Axion animation frames in the recovery theme, or should
+      the animation stay on normal boots only?
+- [ ] Theme accents: the page uses dark surfaces with teal/green accents
+      (palette in `docs/styles.css`); any Axion brand colours we must respect?
+
+## 8. Testing
 
 - [ ] Test device or a way for you to smoke-test builds (boot recovery, apply
       an OTA, rollback).
@@ -88,3 +98,4 @@ applies exactly the packages your Updater ships.
 | 2 | First release test-signed vs Axion-signed | Open |
 | 3 | Mirror OTA on GitHub vs link to maintainer host | Open |
 | 4 | Page linked from official channels | Open |
+| 5 | Brand "SIM Recovery" + SIM splash before the Axion animation | Open |
